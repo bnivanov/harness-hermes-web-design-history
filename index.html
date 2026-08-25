@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Field of the Screen — History of Web & Digital Design</title>
+  <meta name="description" content="A spatial archive of web and digital design movements from 1950 to 2026. Human history and agent-ready production briefs, rendered in WebGL.">
+  <meta name="theme-color" content="#0c0a08">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/main.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body data-view="human">
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div id="fallback" hidden></div>
+
+  <section id="intro">
+    <p id="intro-years"></p>
+    <h1 id="intro-title">The Field of the Screen</h1>
+    <p id="intro-blurb"></p>
+    <button type="button" id="intro-skip">Enter the archive</button>
+  </section>
+
+  <div id="hud">
+    <header class="topbar">
+      <div class="brand">
+        <strong>The Field of the Screen</strong>
+        <span id="hud-kicker">A spatial archive of web & digital design</span>
+      </div>
+      <div class="controls">
+        <div class="switch" role="tablist" aria-label="View mode">
+          <button type="button" id="view-human" class="is-on" role="tab" aria-selected="true">Human</button>
+          <button type="button" id="view-agent" role="tab" aria-selected="false">Agent</button>
+        </div>
+        <a class="linkish" href="./agent.html">Agent index</a>
+        <a class="linkish" href="./data/movements.json">JSON</a>
+      </div>
+    </header>
+
+    <div class="mid">
+      <article id="inspect">
+        <div>
+          <span id="inspect-era"></span>
+          <span id="inspect-years"></span>
+        </div>
+        <h2 id="inspect-title"></h2>
+        <div id="inspect-body"></div>
+        <div class="inspect-actions">
+          <button type="button" id="copy-spec">Copy reading</button>
+          <a id="json-link" href="./data/movements.json">Open record</a>
+        </div>
+      </article>
+    </div>
+
+    <footer class="bottom">
+      <div id="hud-counter">01 / 19</div>
+      <nav id="filmstrip" aria-label="Movements"></nav>
+      <div class="hint"><span id="count-label">19 movements</span> · scroll · j/k · 1/2</div>
+    </footer>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

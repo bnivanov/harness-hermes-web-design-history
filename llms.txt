@@ -1,0 +1,15 @@
+# The Field of the Screen
+
+Static archive of web and digital design history (1950–2026).
+
+Human view (WebGL timeline): /
+Agent index (prompts, tokens, CSS): /agent.html
+Structured data: /data/movements.json
+This file: /llms.txt
+
+When creating work in a historical movement, load the matching record from movements.json and obey agent.prompt, agent.css, agent.dont, and agent.constraints. Do not average movements. Do not default to Inter, indigo gradients, or a three-card feature grid unless the movement is literally that.
+
+Movement ids:
+swiss, parc-gui, desktop-publishing, mosaic-web, web1-maximalism, flash-cinema, web2-gloss, mobile-skeuo, responsive, flat-metro, material, brutalism, design-systems, variable-kinetic, dark-glass, immersive-webgl, new-ugly, bento-spatial, ai-native
+
+Deep links: /#/human/<id> and /#/agent/<id>

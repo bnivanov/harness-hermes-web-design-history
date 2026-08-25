@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Index — The Field of the Screen</title>
+  <meta name="description" content="Machine-readable and human-readable production briefs for every major web and digital design movement, 1950–2026.">
+  <meta name="theme-color" content="#0c0a08">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/main.css">
+  <style>
+    body { overflow: auto; }
+    .agent-page { position: relative; z-index: 2; max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+    .agent-page header h1 { font-family: var(--serif); font-size: clamp(40px, 8vw, 72px); line-height: .9; letter-spacing: -.03em; font-weight: 400; margin: 8px 0 16px; }
+    .agent-page header p { max-width: 68ch; color: #d7cfc0; }
+    .toc { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin: 28px 0 40px; }
+    .toc a { border: 1px solid var(--line); padding: 10px 12px; text-decoration: none; min-height: 44px; }
+    .toc a small { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+    .movement { border-top: 1px solid var(--line); padding: 36px 0; }
+    .movement h2 { font-family: var(--serif); font-size: clamp(28px, 5vw, 44px); line-height: .95; font-weight: 400; margin: 8px 0 12px; }
+    .movement pre { white-space: pre-wrap; font-family: var(--mono); font-size: 12px; line-height: 1.45; background: #100e0b; border: 1px solid var(--line); padding: 12px; color: #d4e85a; }
+    .swatches { margin: 12px 0; }
+    .top-links { display: flex; gap: 16px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <main class="agent-page">
+    <header>
+      <p class="meta">Agent view · structured briefs</p>
+      <h1>How to make work in each movement</h1>
+      <p>This page is the document form of the archive. Each movement includes tokens, type, layout grammar, motion, stack, a prompt recipe, a CSS recipe, and hard don’ts. Prefer <a href="./data/movements.json">data/movements.json</a> if you are a machine. The spatial human view is <a href="./">the field</a>.</p>
+      <p class="top-links">
+        <a class="linkish" href="./">Human / WebGL archive</a>
+        <a class="linkish" href="./data/movements.json">movements.json</a>
+        <a class="linkish" href="./llms.txt">llms.txt</a>
+      </p>
+    </header>
+    <nav class="toc" id="toc"></nav>
+    <div id="list"></div>
+  </main>
+  <script type="module">
+    import { MOVEMENTS } from "./js/data.js";
+    const toc = document.getElementById("toc");
+    const list = document.getElementById("list");
+    const esc = (s) => String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+    toc.innerHTML = MOVEMENTS.map(m =>
+      `<a href="#${m.id}"><small>${m.yearStart}–${m.yearEnd}</small>${esc(m.title)}</a>`
+    ).join("");
+    list.innerHTML = MOVEMENTS.map(m => {
+      const a = m.agent;
+      const sw = Object.entries(a.tokens).map(([k,v]) =>
+        `<div class="swatch">${/^#|rgba?/i.test(v)?`<i style="background:${esc(v)}"></i>`:""}<code>${esc(k)}</code><span>${esc(v)}</span></div>`
+      ).join("");
+      const type = Object.entries(a.type).map(([k,v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("");
+      const dont = a.dont.map(d => `<li>${esc(d)}</li>`).join("");
+      return `<article class="movement" id="${m.id}">
+        <p class="meta">${esc(m.era)} · ${m.yearStart} — ${m.yearEnd} · <a href="./#/agent/${m.id}">open in archive</a></p>
+        <h2>${esc(m.title)}</h2>
+        <p>${esc(a.intent)}</p>
+        <p class="meta">Aliases: ${esc(a.aliases.join(" · "))}</p>
+        <h3>Tokens</h3><div class="swatches">${sw}</div>
+        <h3>Type</h3><table class="spec">${type}</table>
+        <h3>Layout</h3><p>${esc(a.layout)}</p>
+        <h3>Motion</h3><p>${esc(a.motion)}</p>
+        <h3>Stack</h3><p>${esc(a.stack)}</p>
+        <h3>Prompt</h3><pre>${esc(a.prompt)}</pre>
+        <h3>CSS</h3><pre>${esc(a.css)}</pre>
+        <h3>Do not</h3><ul class="dont">${dont}</ul>
+        <h3>Constraints</h3><p>${esc(a.constraints)}</p>
+      </article>`;
+    }).join("");
+  </script>
+</body>
+</html>
